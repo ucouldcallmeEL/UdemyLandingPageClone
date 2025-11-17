@@ -1,38 +1,544 @@
-.App {
-  text-align: center;
+/* src/App.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #1c1d1f;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Common Buttons */
+.btn-primary {
+    background-color: #1c1d1f;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.btn-secondary {
+    background-color: white;
+    color: #1c1d1f;
+    border: 1px solid #1c1d1f;
+    padding: 10px 15px;
+    margin-right: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-.App-link {
-  color: #61dafb;
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 0 5px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+
+/* Top Banner */
+.top-banner {
+    background-color: #acd4d8;
+    color: black;
+    text-align: center;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9em;
+}
+
+.top-banner p {
+    margin: 0;
+    margin-right: 15px;
+}
+
+.top-banner button {
+    background-color: #a435f0;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Header */
+.main-header {
+    background-color: white;
+    border-bottom: 1px solid #dcdcdc;
+    padding: 10px 0;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.main-header .logo {
+    font-weight: bold;
+    font-size: 1.5em;
+    color: #5624d0;
+}
+
+.main-header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.main-header nav ul li {
+    margin-right: 20px;
+}
+
+.main-header nav ul li a {
+    text-decoration: none;
+    color: #1c1d1f;
+}
+
+.main-header .search-bar {
+    flex-grow: 1; /* Allows search bar to take up available space */
+}
+
+.main-header .search-bar input {
+    border: 1px solid #1c1d1f;
+    padding: 10px;
+    border-radius: 5px;
+    width: 100%; /* Make input fill its container */
+    box-sizing: border-box; /* Include padding in width */
+}
+
+.main-header .auth-buttons {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Hero Section */
+.hero-section {
+    background-color: #f7f9fa; /* Fallback */
+    background-size: cover;
+    background-position: right; /* Adjust based on your image */
+    position: relative;
+    overflow: hidden;
+    min-height: 400px; /* Ensure space for content */
+    display: flex; /* For vertical centering if needed */
+    justify-content: flex-start; /* Align content to the left */
+
+}
+
+.hero-section .container {
+    margin-left: 0;
+    margin-right: auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding-left: 40px; /* optional */
+}
+
+
+.hero-section .hero-content {
+    max-width: 450px; /* Limit content width */
+    background-color: white; /* Content box background */
+    padding: 40px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.hero-section h1 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.hero-section p {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+}
+
+
+/* Essential Skills Section */
+.essential-skills-section {
+    padding: 50px 0px;
+    background-color: white;
+}
+
+.essential-skills-section h2 {
+    text-align: left;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.essential-skills-section > p {
+    text-align: left;
+    font-size: 1em;
+    margin-bottom: 40px;
+    color: #6a6f73;
+}
+
+/* Main container: horizontal layout */
+.essential-skills-section .container {
+    display: flex;           /* horizontal HBox */
+    align-items: flex-start; /* align cards with top of text */
+    gap: 30px;               /* space between text column and cards */
+}
+
+/* Left column: vbox for title + paragraph */
+.essential-skills-section .section-text {
+    margin-top: 35px;
+    display: flex;
+    flex-direction: column;  /* vertical stack */
+    gap: 8px;
+    flex: 0 0 300px;         /* fixed width for text column */
+}
+
+/* Right column: course cards row */
+.essential-skills-section .course-cards {
+    display: flex;           /* horizontal row of cards */
+    gap: 20px;               /* space between cards */
+    flex-wrap: nowrap;       /* prevent wrapping */
+}
+
+/* Each course card */
+.essential-skills-section .course-card {
+    position: relative;
+    width: 300px;            /* adjust card width */
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;          /* prevent shrinking */
+}
+
+/* Image fills card */
+.essential-skills-section .course-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Floating info box */
+.essential-skills-section .course-info {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    width: 80%;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.essential-skills-section .course-info:hover {
+    /* transform: translateY(-5px); */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+
+/* .essential-skills-section .course-card:hover {
+    /* transform: translateY(-5px); */
+    /* box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); */
+/* }  */
+
+
+.essential-skills-section .course-info h3 {
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.essential-skills-section .course-info p {
+    color: #6a6f73;
+    font-size: 0.9em;
+}
+
+/* AI Era Section */
+.ai-era-section {
+    color: white;
+    padding: 80px 0;
+}
+
+.ai-era-section .container {
+    background-color: #161620;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.ai-era-section .ai-era-content {
+    max-width: 37%;
+    min-width: 300px;
+}
+
+.ai-era-section h2 {
+    font-size: 2.8em;
+    margin-bottom: 20px;
+}
+
+.ai-era-section p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.ai-era-section ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.ai-era-section ul li {
+    display: flex;
+    align-items: center;
+    font-size: 1em;
+}
+
+.ai-era-section ul li img {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    filter: invert(1); /* Example for light icons on dark background */
+}
+
+.ai-era-section .btn-primary {
+    background-color: white;
+    color: #1c1d1f;
+    margin-bottom: 15px;
+}
+
+.ai-era-section .price {
+    font-size: 0.9em;
+    color: #dcdcdc;
+}
+
+.ai-era-section .ai-era-images {
+    position: relative;
+    width: 50%;
+    min-width: 300px;
+    height: 410px; /* Placeholder */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-era-section .ai-era-images .main-ai-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Skills Transform Section */
+.skills-transform-section {
+    padding: 50px 0px;
+    background-color: white;
+}
+
+.skills-transform-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.skills-transform-section > p {
+    font-size: 1.1em;
+    color: #6a6f73;
+    margin-bottom: 40px;
+}
+
+.skills-transform-section .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.skills-transform-section .category-btn {
+    background-color: #f7f9fa;
+    border: 1px solid #dcdcdc;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+.skills-transform-section .category-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.skills-transform-section .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Responsive grid */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.skills-transform-section .course-card {
+    border: 1px solid #dcdcdc;
+    border-radius: 12px; /* rounded corners for the container */
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: relative;
+    transition: transform 0.2s ease-in-out;
+    padding: 12px; /* padding between container and image */
+    background-color: white; /* ensures padding area looks good */
+}
+
+.skills-transform-section .course-card:hover {
+    /* transform: translateY(-5px); */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: rgba(0,0,0,0.05);
+
+}
+
+.skills-transform-section .course-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px; /* rounded corners for the image */
+    display: block;      /* removes any inline spacing below image */
+}
+
+.skills-transform-section .course-card .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #ffe699;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #4a4a4a;
+}
+
+.skills-transform-section .course-card h3 {
+    font-size: 1.1em;
+    margin: 15px 15px 5px 15px;
+}
+
+.skills-transform-section .course-card .instructor {
+    font-size: 0.9em;
+    color: #6a6f73;
+    margin: 0 15px 5px 15px;
+}
+
+.skills-transform-section .course-card .rating {
+    font-size: 0.9em;
+    color: #5624d0;
+    margin: 0 15px 10px 15px;
+}
+
+.skills-transform-section .course-card .price {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 0 15px 15px 15px;
+}
+
+.skills-transform-section .view-all-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #5624d0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* Trusted Companies Section */
+.trusted-companies-section {
+    background-color: #f7f9fa;
+    padding: 50px 0;
+    text-align: center;
+}
+
+.trusted-companies-section p {
+    font-size: 1.5em;
+    margin-bottom: 40px;
+    color: #6a6f73;
+}
+
+.trusted-companies-section .company-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.trusted-companies-section .company-logos img {
+    height: 40px; /* Adjust size as needed */
+    filter: grayscale(100%); /* Example: make logos grayscale */
+    opacity: 0.7;
+    transition: filter 0.2s ease-in-out, opacity 0.2s ease-in-out;
+}
+
+.trusted-companies-section .company-logos img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .main-header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .main-header .search-bar {
+        order: 3; /* Move search below nav */
+        width: 100%;
+        margin-top: 10px;
+    }
+    .hero-section .hero-content {
+        max-width: 90%;
+        padding: 20px;
+    }
+    .essential-skills-section .course-card {
+        width: calc(50% - 20px);
+    }
+    .ai-era-section .ai-era-content,
+    .ai-era-section .ai-era-images {
+        max-width: 100%;
+        width: 100%;
+    }
+    .ai-era-section .ai-era-images .vr-headset-img {
+        bottom: 10px;
+        right: 10px;
+        width: 120px;
+    }
+    .skills-transform-section .courses-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .essential-skills-section .course-card {
+        width: 100%;
+    }
+    .ai-era-section h2 {
+        font-size: 2em;
+    }
+    .ai-era-section ul {
+        grid-template-columns: 1fr;
+    }
+    .skills-transform-section .categories {
+        justify-content: center;
+    }
 }
